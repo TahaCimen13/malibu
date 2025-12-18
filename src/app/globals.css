@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+:root {
+  /* Backgrounds */
+  --background: #ffffff;
+  --foreground: #0f1419;
+
+  /* Malibu Beach Color Palette */
+  --ocean-blue: #0077be;
+  --ocean-deep: #004e7a;
+  --ocean-light: #4da6d9;
+  --ocean-pale: #b8e0f6;
+
+  --sunset-orange: #ff6b35;
+  --sunset-coral: #ff8c5a;
+  --sunset-peach: #ffb088;
+  --sunset-soft: #ffd4b8;
+
+  --sand-beige: #e8d5b7;
+  --sand-light: #f5ebd9;
+  --sand-warm: #d4b896;
+  --sand-golden: #c9a961;
+
+  --sky-blue: #87ceeb;
+  --seafoam: #7dd3c0;
+  --wave-teal: #2d9cdb;
+
+  /* Semantic colors */
+  --primary: var(--ocean-blue);
+  --secondary: var(--sunset-orange);
+  --accent: var(--sand-golden);
+
+  /* UI colors */
+  --border: #e5e7eb;
+  --card: #ffffff;
+  --card-hover: #fafbfc;
+  --muted: #6b7280;
+  --muted-foreground: #9ca3af;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Extended color palette */
+  --color-ocean-blue: var(--ocean-blue);
+  --color-ocean-deep: var(--ocean-deep);
+  --color-ocean-light: var(--ocean-light);
+  --color-sunset-orange: var(--sunset-orange);
+  --color-sunset-coral: var(--sunset-coral);
+  --color-sand-beige: var(--sand-beige);
+  --color-sand-golden: var(--sand-golden);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0f14;
+    --foreground: #f0f4f8;
+    --border: #1f2937;
+    --card: #111827;
+    --card-hover: #1f2937;
+    --muted: #9ca3af;
+    --muted-foreground: #6b7280;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-playfair {
+  font-family: var(--font-playfair), 'Georgia', serif;
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Animation classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.6s ease-out forwards;
+}
+
+.animate-gradient {
+  animation: gradient-shift 8s ease infinite;
+  background-size: 200% 200%;
+}
+
+.animate-wave {
+  animation: wave 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Utility classes */
+.text-balance {
+  text-wrap: balance;
+}
+
+.gradient-ocean {
+  background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-blue) 50%, var(--ocean-light) 100%);
+}
+
+.gradient-sunset {
+  background: linear-gradient(135deg, var(--sunset-orange) 0%, var(--sunset-coral) 50%, var(--sunset-peach) 100%);
+}
+
+.gradient-sand {
+  background: linear-gradient(135deg, var(--sand-warm) 0%, var(--sand-beige) 50%, var(--sand-light) 100%);
+}
+
+.gradient-beach {
+  background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--seafoam) 50%, var(--sand-beige) 100%);
+}
