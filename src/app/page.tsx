@@ -33,9 +33,23 @@ export default function Home() {
     },
     {
       icon: '⚡',
-      title: 'Edge Functions',
-      description: 'Global edge network',
-      link: '/api/hello?name=Test'
+      title: 'KV Demo',
+      description: 'Çalışan database örneği',
+      link: '/demo-kv',
+      badge: '🔴 LIVE'
+    },
+    {
+      icon: '🤖',
+      title: 'AI Chat',
+      description: 'OpenAI GPT ile konuş',
+      link: '/demo-chat',
+      badge: '🔴 LIVE'
+    },
+    {
+      icon: '📞',
+      title: 'Contact',
+      description: 'İletişim formu',
+      link: '/contact'
     },
   ];
 
@@ -84,13 +98,18 @@ export default function Home() {
       {/* Features Grid */}
       <div className="max-w-6xl mx-auto px-4 pb-20">
         <h2 className="text-3xl font-bold mb-8 text-center">Ne Öğreneceksin?</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature) => (
             <Link
               key={feature.title}
               href={feature.link}
-              className="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105"
+              className="block p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105 relative"
             >
+              {feature.badge && (
+                <span className="absolute top-3 right-3 text-xs font-bold px-2 py-1 bg-red-100 dark:bg-red-900 text-red-600 dark:text-red-200 rounded-full">
+                  {feature.badge}
+                </span>
+              )}
               <div className="text-5xl mb-4">{feature.icon}</div>
               <h3 className="text-xl font-bold mb-2">{feature.title}</h3>
               <p className="text-gray-600 dark:text-gray-400 text-sm">{feature.description}</p>
